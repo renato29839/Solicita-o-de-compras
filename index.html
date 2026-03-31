@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Requisição NPC | App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#20b2aa">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js').then(() => console.log("PWA Ativo"));
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="https://i.postimg.cc/Wz5R0cdL/LOGONPC.png" alt="Logo NPC" class="logo">
+            <h1>Requisição Técnica</h1>
+        </header>
+
+        <section class="info-geral">
+            <div class="input-group">
+                <label>Unidade:</label>
+                <select id="unidade"><option>Matriz</option><option>Life</option><option>Sul</option></select>
+            </div>
+            <div class="input-group">
+                <label>Centro de Custo:</label>
+                <select id="centroCusto">
+                    <option>Manutenção</option><option>TI</option><option>RH</option><option>NAAC</option>
+                </select>
+            </div>
+        </section>
+
+        <div id="lista-itens"></div>
+
+        <div class="controles-adicao">
+            <label>Tipo de Material:</label>
+            <div class="row">
+                <select id="categoria-select" style="flex:1">
+                    <option value="generico">Geral / Outros</option>
+                    <option value="ar_condicionado">Ar Condicionado</option>
+                    <option value="iluminacao">Iluminação</option>
+                    <option value="eletrica">Elétrica</option>
+                    <option value="hidraulica">Hidráulica</option>
+                    <option value="informatica">Informática</option>
+                    <option value="epis">EPIs / Segurança</option>
+                </select>
+                <button id="add-item" class="btn-secondary">＋ Item</button>
+            </div>
+        </div>
+
+        <button id="generate-pdf" class="btn-primary">GERAR SOLICITAÇÃO COM FOTOS</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

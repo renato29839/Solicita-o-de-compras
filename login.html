@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Sistema de Compras NPC</title>
+    <style>
+        :root {
+            --verde-agua: #20b2aa;
+            --verde-escuro: #167e78;
+            --bg: #f0f4f4;
+            --admin-color: #64748b;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            border-top: 8px solid var(--verde-agua);
+        }
+
+        .logo { max-width: 150px; margin-bottom: 20px; }
+        h2 { color: var(--verde-escuro); margin-bottom: 20px; font-size: 20px; }
+        .input-group { text-align: left; margin-bottom: 15px; }
+        label { display: block; font-size: 12px; font-weight: bold; color: #64748b; margin-bottom: 5px; text-transform: uppercase; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: var(--verde-agua); box-shadow: 0 0 5px rgba(32, 178, 170, 0.2); }
+
+        .btn-login {
+            width: 100%;
+            background: var(--verde-agua);
+            color: white;
+            border: none;
+            padding: 12px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover { background: var(--verde-escuro); }
+
+        .msg-erro { color: #ef4444; font-size: 13px; margin-top: 15px; display: none; font-weight: bold; }
+
+        /* Estilo da área de Admin */
+        .admin-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .admin-form {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-toggle { font-size: 11px; color: var(--admin-color); cursor: pointer; text-decoration: none; background: none; border: none; font-weight: bold; }
+        .btn-toggle:hover { color: var(--verde-escuro); }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <img src="https://i.postimg.cc/Wz5R0cdL/LOGONPC.png" alt="Logo NPC" class="logo">
+        <h2>Portal de Compras</h2>
+        
+        <div id="login-container">
+            <div class="input-group">
+                <label>E-mail Corporativo</label>
+                <input type="email" id="email" placeholder="usuario@neuropsicocentro.com.br">
+            </div>
+            <div class="input-group">
+                <label>Senha</label>
+                <input type="password" id="password" placeholder="••••••">
+            </div>
+            <button class="btn-login" onclick="validarLogin()">ACESSAR SISTEMA</button>
+            <p id="erro-login" class="msg-erro">E-mail ou senha inválidos!</p>
+        </div>
+
+        <div class="admin-section">
+            <button class="btn-toggle" onclick="toggleAdmin()">⚙️ GERENCIAR ACESSOS</button>
+            
+            <div id="admin-form" class="admin-form">
+                <p style="font-size: 11px; color: #64748b; margin-bottom: 10px;">CRIAR NOVO USUÁRIO</p>
+                <input type="email" id="new-email" placeholder="Novo E-mail" style="margin-bottom: 8px;">
+                <input type="password" id="new-password" placeholder="Nova Senha" style="margin-bottom: 8px;">
+                
+                <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 10px 0;">
+                
+                <label style="color: #ef4444;">Senha do Administrador</label>
+                <input type="password" id="master-password" placeholder="Senha Mestre">
+                
+                <button class="btn-login" style="background: var(--admin-color);" onclick="cadastrarUsuario()">VALIDAR E SALVAR</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // CONFIGURAÇÃO INICIAL
+        const SENHA_MESTRE_ADMIN = "NPC@2024"; // Altere aqui a senha de administrador
+        
+        const usuariosPadrao = [
+            { email: "compras@neuropsicocentro.com.br", senha: "215794" },
+            { email: "manutenção@neuropsicocentro.com.br", senha: "12345" }
+        ];
+
+        // Inicializa o armazenamento local
+        if (!localStorage.getItem('usuariosNPC')) {
+            localStorage.setItem('usuariosNPC', JSON.stringify(usuariosPadrao));
+        }
+
+        function validarLogin() {
+            const email = document.getElementById('email').value.toLowerCase();
+            const senha = document.getElementById('password').value;
+            const usuarios = JSON.parse(localStorage.getItem('usuariosNPC'));
+
+            const autenticado = usuarios.find(u => u.email === email && u.senha === senha);
+
+            if (autenticado) {
+                // Em um servidor real usaríamos tokens, aqui simulamos o acesso ao index.html
+                window.location.href = "index.html"; 
+            } else {
+                const erroMsg = document.getElementById('erro-login');
+                erroMsg.style.display = 'block';
+                setTimeout(() => { erroMsg.style.display = 'none'; }, 3000);
+            }
+        }
+
+        function toggleAdmin() {
+            const form = document.getElementById('admin-form');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function cadastrarUsuario() {
+            const novoEmail = document.getElementById('new-email').value.toLowerCase();
+            const novaSenha = document.getElementById('new-password').value;
+            const senhaMestreDigitada = document.getElementById('master-password').value;
+
+            // 1. Valida se os campos estão preenchidos
+            if (!novoEmail || !novaSenha) {
+                alert("Por favor, preencha o e-mail e a senha do novo usuário.");
+                return;
+            }
+
+            // 2. Valida a Senha do Administrador
+            if (senhaMestreDigitada !== SENHA_MESTRE_ADMIN) {
+                alert("SENHA DO ADMINISTRADOR INCORRETA!\nOperação cancelada.");
+                document.getElementById('master-password').value = '';
+                return;
+            }
+
+            // 3. Salva o novo usuário
+            let usuarios = JSON.parse(localStorage.getItem('usuariosNPC'));
+            
+            // Verifica se o usuário já existe
+            if (usuarios.some(u => u.email === novoEmail)) {
+                alert("Este e-mail já possui acesso cadastrado.");
+                return;
+            }
+
+            usuarios.push({ email: novoEmail, senha: novaSenha });
+            localStorage.setItem('usuariosNPC', JSON.stringify(usuarios));
+            
+            alert("Sucesso: Novo acesso liberado para " + novoEmail);
+            
+            // Limpa o formulário
+            document.getElementById('new-email').value = '';
+            document.getElementById('new-password').value = '';
+            document.getElementById('master-password').value = '';
+            toggleAdmin();
+        }
+    </script>
+</body>
+</html>
